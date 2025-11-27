@@ -1,6 +1,6 @@
 "use client"
 
-import { Trophy, RotateCcw, Sparkles } from "lucide-react"
+import { Trophy, RotateCcw, AlertTriangle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface GameOverOverlayProps {
@@ -13,40 +13,45 @@ export default function GameOverOverlay({ score, highScore, onRestart }: GameOve
   const isNewHighScore = score >= highScore && score > 0
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center rounded-2xl overflow-hidden">
-      <div className="absolute inset-0 bg-background/90 backdrop-blur-md" />
+    <div className="absolute inset-0 z-50 flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 bg-black/95 backdrop-blur-md" />
 
-      <div className="relative z-10 flex flex-col items-center gap-6 p-8 text-center animate-in fade-in zoom-in duration-300">
-        {/* Game Over Title */}
+      <div className="relative z-10 flex flex-col items-center gap-8 p-8 text-center animate-in fade-in zoom-in duration-300">
+        {/* Status Icon */}
         <div className="relative">
-          <h2 className="text-4xl md:text-5xl font-black text-destructive tracking-tight">GAME OVER</h2>
-          <div className="absolute -inset-2 bg-destructive/20 blur-2xl -z-10" />
+          <div className="w-16 h-16 rounded-full border-2 border-red-500/50 flex items-center justify-center">
+            <AlertTriangle className="w-8 h-8 text-red-500" />
+          </div>
         </div>
 
+        {/* Title */}
+        <div className="flex flex-col gap-2">
+          <span className="text-[10px] font-mono tracking-[0.5em] text-red-500/60 uppercase">Status</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">MISSION FAILED</h2>
+        </div>
+
+        {/* New High Score Badge */}
+        {isNewHighScore && (
+          <div className="flex items-center gap-2 px-4 py-2 border border-accent/50 text-accent">
+            <Trophy className="w-4 h-4" />
+            <span className="text-sm font-mono tracking-wider uppercase">New Record</span>
+          </div>
+        )}
+
         {/* Score Display */}
-        <div className="flex flex-col items-center gap-4">
-          {isNewHighScore && (
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/50 animate-pulse">
-              <Sparkles className="w-5 h-5 text-accent" />
-              <span className="text-accent font-bold text-sm uppercase tracking-wider">New High Score!</span>
-            </div>
-          )}
+        <div className="flex items-center gap-8">
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[10px] font-mono tracking-[0.3em] text-white/40 uppercase">Final Score</span>
+            <span className="text-4xl font-mono font-bold text-white">{score.toString().padStart(5, "0")}</span>
+          </div>
 
-          <div className="flex items-center gap-4">
-            <div className="flex flex-col items-center p-4 rounded-xl bg-card/50 border border-border/50">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Score</span>
-              <span className="text-3xl font-bold font-mono text-primary">{score.toString().padStart(4, "0")}</span>
-            </div>
+          <div className="h-12 w-[1px] bg-white/20" />
 
-            <div className="flex flex-col items-center p-4 rounded-xl bg-card/50 border border-border/50">
-              <div className="flex items-center gap-1 mb-1">
-                <Trophy className="w-3 h-3 text-accent" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Best</span>
-              </div>
-              <span className="text-3xl font-bold font-mono text-accent">
-                {Math.max(score, highScore).toString().padStart(4, "0")}
-              </span>
-            </div>
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[10px] font-mono tracking-[0.3em] text-white/40 uppercase">Record</span>
+            <span className="text-4xl font-mono font-bold text-white/60">
+              {Math.max(score, highScore).toString().padStart(5, "0")}
+            </span>
           </div>
         </div>
 
@@ -54,13 +59,11 @@ export default function GameOverOverlay({ score, highScore, onRestart }: GameOve
         <Button
           onClick={onRestart}
           size="lg"
-          className="gap-2 px-8 py-6 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground
-            shadow-[0_0_20px_var(--primary),0_0_40px_var(--primary)]
-            hover:shadow-[0_0_30px_var(--primary),0_0_60px_var(--primary)]
-            transition-all duration-300"
+          className="gap-3 px-12 py-7 text-lg font-bold bg-white text-black hover:bg-white/90
+            transition-all duration-300 rounded-none mt-4"
         >
           <RotateCcw className="w-5 h-5" />
-          Play Again
+          RETRY
         </Button>
       </div>
     </div>

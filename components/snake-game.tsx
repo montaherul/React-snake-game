@@ -8,30 +8,25 @@ import GameOverOverlay from "./game/game-over-overlay"
 import StartScreen from "./game/start-screen"
 import ParticleSystem from "./game/particle-system"
 
-const BOARD_SIZE = 20
-const INITIAL_SPEED = 150
+const BOARD_SIZE = 25
+const INITIAL_SPEED = 140
 const INITIAL_SNAKE = [
-  [10, 10],
-  [10, 11],
-  [10, 12],
+  [12, 12],
+  [12, 13],
+  [12, 14],
 ]
 const INITIAL_DIRECTION = "LEFT"
 
 const FOOD_ITEMS = [
-  { emoji: "🍎", name: "apple" },
-  { emoji: "🍊", name: "orange" },
-  { emoji: "🍇", name: "grapes" },
-  { emoji: "🍓", name: "strawberry" },
-  { emoji: "🍒", name: "cherry" },
-  { emoji: "🥝", name: "kiwi" },
-  { emoji: "🍑", name: "peach" },
-  { emoji: "🍋", name: "lemon" },
-  { emoji: "🍌", name: "banana" },
-  { emoji: "🍉", name: "watermelon" },
-  { emoji: "🥕", name: "carrot" },
-  { emoji: "🐭", name: "mouse", points: 50 },
-  { emoji: "🐸", name: "frog", points: 30 },
-  { emoji: "🦗", name: "cricket", points: 20 },
+  { emoji: "🛰️", name: "satellite", points: 10 },
+  { emoji: "🌟", name: "star", points: 15 },
+  { emoji: "☄️", name: "comet", points: 20 },
+  { emoji: "🌙", name: "moon", points: 25 },
+  { emoji: "🪐", name: "planet", points: 30 },
+  { emoji: "💎", name: "crystal", points: 35 },
+  { emoji: "⚡", name: "energy", points: 40 },
+  { emoji: "🔋", name: "battery", points: 15 },
+  { emoji: "⭐", name: "nova", points: 50 },
 ]
 
 const generateFood = (snake: number[][]) => {
@@ -75,16 +70,16 @@ export default function SnakeGame() {
   }, [])
 
   const addParticles = useCallback((x: number, y: number) => {
-    const newParticles = Array.from({ length: 8 }, (_, i) => ({
+    const newParticles = Array.from({ length: 10 }, (_, i) => ({
       id: Date.now() + i,
-      x: x + Math.random() * 40 - 20,
-      y: y + Math.random() * 40 - 20,
-      color: ["#22c55e", "#4ade80", "#86efac", "#f43f5e"][Math.floor(Math.random() * 4)],
+      x: x + Math.random() * 50 - 25,
+      y: y + Math.random() * 50 - 25,
+      color: ["#ffffff", "#a3c4ff", "#6b9fff", "#ffffff"][Math.floor(Math.random() * 4)],
     }))
     setParticles((prev) => [...prev, ...newParticles])
     setTimeout(() => {
       setParticles((prev) => prev.filter((p) => !newParticles.find((np) => np.id === p.id)))
-    }, 1000)
+    }, 1200)
   }, [])
 
   const startGame = () => {
@@ -224,7 +219,7 @@ export default function SnakeGame() {
   }, [moveSnake, speed, gameState])
 
   return (
-    <div className="relative z-10 flex flex-col items-center gap-6">
+    <div className="relative z-10 flex flex-col items-center gap-8">
       <GameHeader score={score} highScore={highScore} scoreAnimation={scoreAnimation} />
 
       <div className="relative">
@@ -239,9 +234,9 @@ export default function SnakeGame() {
 
       <GameControls onChangeDirection={changeDirection} disabled={gameState !== "playing"} />
 
-      <div className="text-muted-foreground text-sm font-mono tracking-wider text-center">
-        <span className="hidden md:inline">Use Arrow Keys or WASD to move</span>
-        <span className="md:hidden">Use controls below to move</span>
+      <div className="text-white/40 text-xs font-mono tracking-[0.3em] uppercase text-center">
+        <span className="hidden md:inline">Arrow Keys / WASD</span>
+        <span className="md:hidden">Touch Controls</span>
       </div>
     </div>
   )

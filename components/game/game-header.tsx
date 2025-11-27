@@ -10,39 +10,46 @@ interface GameHeaderProps {
 
 export default function GameHeader({ score, highScore, scoreAnimation }: GameHeaderProps) {
   return (
-    <div className="flex flex-col items-center gap-4">
-      {/* Title */}
-      <div className="relative">
-        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-[shimmer_3s_linear_infinite] bg-[length:200%_auto]">
-          SNAKE
-        </h1>
-        <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 blur-xl -z-10" />
+    <div className="flex flex-col items-center gap-6">
+      {/* Logo/Title */}
+      <div className="relative flex flex-col items-center">
+        <span className="text-[10px] font-mono tracking-[0.5em] text-white/40 uppercase mb-2">Mission</span>
+        <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white">SNAKE</h1>
+        <div className="mt-1 h-[2px] w-24 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
       </div>
 
       {/* Score display */}
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-8">
         {/* Current Score */}
-        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-card/50 backdrop-blur-sm border border-primary/20">
-          <Zap className="w-5 h-5 text-primary" />
-          <div className="flex flex-col">
-            <span className="text-xs text-muted-foreground uppercase tracking-wider">Score</span>
+        <div className="flex flex-col items-center gap-1">
+          <span className="text-[10px] font-mono tracking-[0.3em] text-white/40 uppercase flex items-center gap-2">
+            <Zap className="w-3 h-3" />
+            Score
+          </span>
+          <div className="relative">
             <span
-              className={`text-2xl font-bold font-mono text-primary transition-transform ${
-                scoreAnimation ? "scale-125" : "scale-100"
+              className={`text-3xl md:text-4xl font-mono font-bold text-white transition-all duration-150 ${
+                scoreAnimation ? "scale-125 text-accent" : "scale-100"
               }`}
             >
-              {score.toString().padStart(4, "0")}
+              {score.toString().padStart(5, "0")}
             </span>
+            {scoreAnimation && <div className="absolute inset-0 bg-accent/20 blur-xl -z-10" />}
           </div>
         </div>
 
+        {/* Divider */}
+        <div className="h-12 w-[1px] bg-white/20" />
+
         {/* High Score */}
-        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-card/50 backdrop-blur-sm border border-accent/20">
-          <Trophy className="w-5 h-5 text-accent" />
-          <div className="flex flex-col">
-            <span className="text-xs text-muted-foreground uppercase tracking-wider">Best</span>
-            <span className="text-2xl font-bold font-mono text-accent">{highScore.toString().padStart(4, "0")}</span>
-          </div>
+        <div className="flex flex-col items-center gap-1">
+          <span className="text-[10px] font-mono tracking-[0.3em] text-white/40 uppercase flex items-center gap-2">
+            <Trophy className="w-3 h-3" />
+            Record
+          </span>
+          <span className="text-3xl md:text-4xl font-mono font-bold text-white/60">
+            {highScore.toString().padStart(5, "0")}
+          </span>
         </div>
       </div>
     </div>

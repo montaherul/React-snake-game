@@ -28,28 +28,6 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
     return null
   }
 
-  const getSegmentDirection = (current: number[], next: number[] | undefined, prev: number[] | undefined) => {
-    if (!next && !prev) return null
-
-    const directions: string[] = []
-
-    if (prev) {
-      if (prev[0] < current[0]) directions.push("from-top")
-      else if (prev[0] > current[0]) directions.push("from-bottom")
-      else if (prev[1] < current[1]) directions.push("from-left")
-      else if (prev[1] > current[1]) directions.push("from-right")
-    }
-
-    if (next) {
-      if (next[0] < current[0]) directions.push("to-top")
-      else if (next[0] > current[0]) directions.push("to-bottom")
-      else if (next[1] < current[1]) directions.push("to-left")
-      else if (next[1] > current[1]) directions.push("to-right")
-    }
-
-    return directions
-  }
-
   const getHeadRotation = () => {
     switch (direction) {
       case "UP":
@@ -74,8 +52,8 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
         <div
           key={`${r}-${c}`}
           className={`
-            relative rounded-sm transition-all duration-75 flex items-center justify-center
-            ${!snakeInfo && !isFood ? "bg-card/20" : ""}
+            relative transition-all duration-75 flex items-center justify-center
+            ${!snakeInfo && !isFood ? "bg-white/[0.02]" : ""}
           `}
         >
           {snakeInfo?.part === "head" && (
@@ -83,33 +61,30 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
               className={`absolute inset-0 flex items-center justify-center ${getHeadRotation()} transition-transform duration-75`}
             >
               <div className="relative w-full h-full">
-                {/* Snake head shape */}
+                {/* Rocket body */}
                 <div
-                  className="absolute inset-0 rounded-md"
+                  className="absolute inset-[1px]"
                   style={{
-                    background: "linear-gradient(135deg, #22c55e 0%, #15803d 50%, #166534 100%)",
-                    clipPath: "polygon(15% 20%, 85% 20%, 100% 50%, 85% 80%, 15% 80%, 0% 50%)",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.2)",
+                    background: "linear-gradient(180deg, #ffffff 0%, #e0e0e0 40%, #c0c0c0 100%)",
+                    clipPath: "polygon(50% 0%, 85% 25%, 85% 85%, 65% 100%, 35% 100%, 15% 85%, 15% 25%)",
+                    boxShadow: "0 0 15px rgba(255,255,255,0.5), inset 0 0 10px rgba(0,0,0,0.1)",
                   }}
                 />
-                {/* Eyes */}
-                <div className="absolute top-[25%] left-[20%] w-[22%] h-[22%] bg-white rounded-full shadow-inner">
-                  <div className="absolute top-[25%] left-[35%] w-[45%] h-[45%] bg-black rounded-full" />
-                </div>
-                <div className="absolute top-[25%] right-[20%] w-[22%] h-[22%] bg-white rounded-full shadow-inner">
-                  <div className="absolute top-[25%] left-[35%] w-[45%] h-[45%] bg-black rounded-full" />
-                </div>
-                {/* Forked tongue */}
-                <div className="absolute bottom-[-15%] left-1/2 -translate-x-1/2 flex gap-[1px]">
-                  <div className="w-[2px] h-[6px] bg-red-500 rounded-full origin-top -rotate-12" />
-                  <div className="w-[2px] h-[6px] bg-red-500 rounded-full origin-top rotate-12" />
-                </div>
-                {/* Scale pattern overlay */}
+                {/* Window/cockpit */}
                 <div
-                  className="absolute inset-0 opacity-30 rounded-md"
+                  className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[30%] h-[25%] rounded-full"
                   style={{
-                    backgroundImage:
-                      "radial-gradient(ellipse 40% 60% at 50% 40%, transparent 0%, rgba(0,0,0,0.1) 100%)",
+                    background: "linear-gradient(180deg, #4a90d9 0%, #1a5fa5 100%)",
+                    boxShadow: "inset 0 1px 3px rgba(255,255,255,0.5), 0 0 8px rgba(74,144,217,0.6)",
+                  }}
+                />
+                {/* Thruster glow */}
+                <div
+                  className="absolute bottom-[-20%] left-1/2 -translate-x-1/2 w-[40%] h-[30%] animate-[thruster_0.2s_ease-in-out_infinite]"
+                  style={{
+                    background: "linear-gradient(180deg, #ff6b35 0%, #f7931e 50%, transparent 100%)",
+                    borderRadius: "0 0 50% 50%",
+                    filter: "blur(2px)",
                   }}
                 />
               </div>
@@ -118,39 +93,25 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
 
           {snakeInfo?.part === "body" && (
             <div
-              className="absolute inset-[2px] rounded-sm transition-all duration-75"
+              className="absolute inset-[2px] transition-all duration-75"
               style={{
                 background: `linear-gradient(90deg, 
-                  #166534 0%, 
-                  #22c55e 25%, 
-                  #4ade80 50%, 
-                  #22c55e 75%, 
-                  #166534 100%
+                  #909090 0%, 
+                  #d0d0d0 25%, 
+                  #ffffff 50%, 
+                  #d0d0d0 75%, 
+                  #909090 100%
                 )`,
-                opacity: Math.max(0.6, 1 - snakeInfo.index * 0.025),
-                boxShadow:
-                  "inset 0 1px 2px rgba(255,255,255,0.15), inset 0 -1px 2px rgba(0,0,0,0.2), 0 1px 3px rgba(0,0,0,0.2)",
+                opacity: Math.max(0.5, 1 - snakeInfo.index * 0.02),
+                borderRadius: "2px",
+                boxShadow: "0 0 10px rgba(255,255,255,0.2), inset 0 1px 2px rgba(255,255,255,0.3)",
               }}
             >
-              {/* Scale pattern */}
+              {/* Panel lines */}
               <div
-                className="absolute inset-0 opacity-40"
+                className="absolute inset-0 opacity-30"
                 style={{
-                  backgroundImage: `
-                    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.3) 0%, transparent 50%),
-                    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(0,0,0,0.2) 0%, transparent 50%)
-                  `,
-                }}
-              />
-              {/* Diamond pattern for scales */}
-              <div
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage: `
-                    linear-gradient(45deg, transparent 40%, rgba(0,0,0,0.1) 50%, transparent 60%),
-                    linear-gradient(-45deg, transparent 40%, rgba(0,0,0,0.1) 50%, transparent 60%)
-                  `,
-                  backgroundSize: "6px 6px",
+                  backgroundImage: "linear-gradient(90deg, transparent 45%, rgba(0,0,0,0.2) 50%, transparent 55%)",
                 }}
               />
             </div>
@@ -158,43 +119,40 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
 
           {snakeInfo?.part === "tail" && (
             <div
-              className="absolute inset-[3px] transition-all duration-75"
+              className="absolute inset-[4px] transition-all duration-75"
               style={{
-                background: "linear-gradient(90deg, #166534 0%, #22c55e 50%, #15803d 100%)",
-                clipPath: "polygon(0% 30%, 100% 50%, 0% 70%)",
-                opacity: 0.8,
-                boxShadow: "0 1px 2px rgba(0,0,0,0.2)",
+                background: "linear-gradient(90deg, #808080 0%, #b0b0b0 50%, #808080 100%)",
+                clipPath: "polygon(20% 30%, 100% 50%, 20% 70%)",
+                opacity: 0.7,
+                boxShadow: "0 0 8px rgba(255,255,255,0.15)",
               }}
             />
           )}
 
           {isFood && (
-            <div className="absolute inset-0 flex items-center justify-center animate-[food-bounce_0.6s_ease-in-out_infinite]">
+            <div className="absolute inset-0 flex items-center justify-center animate-[food-bounce_1s_ease-in-out_infinite]">
               <div className="relative">
-                {/* Glow effect */}
+                {/* Blue tech glow */}
                 <div
-                  className="absolute inset-0 blur-md rounded-full"
+                  className="absolute inset-0 blur-lg rounded-full"
                   style={{
-                    background:
-                      foodItem.points && foodItem.points > 10
-                        ? "radial-gradient(circle, rgba(250,204,21,0.6) 0%, transparent 70%)"
-                        : "radial-gradient(circle, rgba(239,68,68,0.4) 0%, transparent 70%)",
-                    transform: "scale(2)",
+                    background: "radial-gradient(circle, rgba(100,150,255,0.6) 0%, transparent 70%)",
+                    transform: "scale(2.5)",
                   }}
                 />
                 {/* Food emoji */}
                 <span
-                  className="relative text-base drop-shadow-lg"
+                  className="relative drop-shadow-lg"
                   style={{
-                    filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
-                    fontSize: "clamp(14px, 4vw, 18px)",
+                    filter: "drop-shadow(0 0 8px rgba(100,150,255,0.8))",
+                    fontSize: "clamp(16px, 3.5vw, 20px)",
                   }}
                 >
                   {foodItem.emoji}
                 </span>
-                {/* Bonus indicator for special food */}
-                {foodItem.points && foodItem.points > 10 && (
-                  <span className="absolute -top-1 -right-1 text-[8px] font-bold text-yellow-400 animate-pulse">
+                {/* Points indicator */}
+                {foodItem.points && (
+                  <span className="absolute -top-2 -right-2 text-[9px] font-bold text-accent font-mono">
                     +{foodItem.points}
                   </span>
                 )}
@@ -207,40 +165,55 @@ const GameBoard = memo(function GameBoard({ snake, food, foodItem, boardSize, di
   }
 
   return (
-    <div className="relative p-1 rounded-2xl bg-gradient-to-br from-green-900/30 via-emerald-900/20 to-green-900/30">
+    <div className="relative">
+      {/* Outer frame */}
+      <div className="absolute -inset-3 border border-white/10" />
+      <div className="absolute -inset-1 border border-white/20" />
+
+      {/* Corner brackets */}
+      <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-white/40" />
+      <div className="absolute -top-3 -right-3 w-6 h-6 border-t-2 border-r-2 border-white/40" />
+      <div className="absolute -bottom-3 -left-3 w-6 h-6 border-b-2 border-l-2 border-white/40" />
+      <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-white/40" />
+
+      {/* Main board container */}
       <div
-        className="relative rounded-xl overflow-hidden bg-gradient-to-br from-amber-950/90 via-stone-900/95 to-amber-950/90 backdrop-blur-sm p-2"
+        className="relative overflow-hidden bg-black/90 backdrop-blur-sm"
         style={{
-          boxShadow: `
-            inset 0 0 60px rgba(0,0,0,0.6),
-            0 0 30px rgba(34,197,94,0.15),
-            0 0 60px rgba(34,197,94,0.1)
-          `,
+          boxShadow: "inset 0 0 80px rgba(0,0,0,0.8), 0 0 40px rgba(100,150,255,0.1)",
+          border: "1px solid rgba(255,255,255,0.15)",
         }}
       >
-        {/* Natural grass/ground texture */}
+        {/* Scan line effect */}
         <div
-          className="absolute inset-2 opacity-20"
+          className="absolute inset-0 pointer-events-none opacity-5"
           style={{
-            backgroundImage: `
-              radial-gradient(circle at 20% 30%, rgba(34,197,94,0.1) 0%, transparent 30%),
-              radial-gradient(circle at 80% 70%, rgba(34,197,94,0.1) 0%, transparent 30%),
-              radial-gradient(circle at 50% 50%, rgba(120,113,108,0.1) 0%, transparent 50%)
-            `,
+            background:
+              "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)",
           }}
         />
 
+        {/* Grid */}
         <div
-          className="relative grid gap-[1px]"
+          className="relative grid gap-[1px] p-1"
           style={{
             gridTemplateColumns: `repeat(${boardSize}, 1fr)`,
             gridTemplateRows: `repeat(${boardSize}, 1fr)`,
-            width: "min(400px, 85vw)",
-            height: "min(400px, 85vw)",
+            width: "min(550px, 90vw)",
+            height: "min(550px, 90vw)",
           }}
         >
           {cells}
         </div>
+      </div>
+
+      {/* Status indicators */}
+      <div className="absolute -bottom-8 left-0 flex items-center gap-2">
+        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+        <span className="text-[10px] font-mono text-white/40 tracking-wider">ACTIVE</span>
+      </div>
+      <div className="absolute -bottom-8 right-0 text-[10px] font-mono text-white/40 tracking-wider">
+        GRID {boardSize}x{boardSize}
       </div>
     </div>
   )

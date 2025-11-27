@@ -40,44 +40,44 @@
 }
 
 .dark {
-  /* Custom neon gaming theme */
-  --background: oklch(0.08 0.02 280);
+  /* SpaceX-inspired professional dark theme */
+  --background: oklch(0.05 0 0);
   --foreground: oklch(0.98 0 0);
-  --card: oklch(0.12 0.02 280);
+  --card: oklch(0.08 0 0);
   --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.1 0.02 280);
+  --popover: oklch(0.08 0 0);
   --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.65 0.2 145);
-  --primary-foreground: oklch(0.08 0.02 280);
-  --secondary: oklch(0.18 0.02 280);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.05 0 0);
+  --secondary: oklch(0.15 0 0);
   --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.2 0.02 280);
-  --muted-foreground: oklch(0.65 0.02 280);
-  --accent: oklch(0.7 0.22 330);
+  --muted: oklch(0.18 0 0);
+  --muted-foreground: oklch(0.55 0 0);
+  --accent: oklch(0.65 0.15 230);
   --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.65 0.25 25);
+  --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.25 0.03 280);
-  --input: oklch(0.18 0.02 280);
-  --ring: oklch(0.65 0.2 145);
-  --chart-1: oklch(0.65 0.2 145);
-  --chart-2: oklch(0.7 0.22 330);
-  --chart-3: oklch(0.7 0.2 200);
-  --chart-4: oklch(0.75 0.2 60);
-  --chart-5: oklch(0.65 0.25 25);
-  --sidebar: oklch(0.12 0.02 280);
+  --border: oklch(0.2 0 0);
+  --input: oklch(0.12 0 0);
+  --ring: oklch(0.65 0.15 230);
+  --chart-1: oklch(0.65 0.15 230);
+  --chart-2: oklch(0.7 0.1 200);
+  --chart-3: oklch(0.6 0.12 180);
+  --chart-4: oklch(0.75 0.08 220);
+  --chart-5: oklch(0.55 0.15 250);
+  --sidebar: oklch(0.08 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.65 0.2 145);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.18 0.02 280);
+  --sidebar-primary: oklch(0.98 0 0);
+  --sidebar-primary-foreground: oklch(0.05 0 0);
+  --sidebar-accent: oklch(0.15 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.25 0.03 280);
-  --sidebar-ring: oklch(0.65 0.2 145);
+  --sidebar-border: oklch(0.2 0 0);
+  --sidebar-ring: oklch(0.65 0.15 230);
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: "Inter", "Geist", "Geist Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", "Geist Mono Fallback", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -115,11 +115,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Game-specific custom colors */
-  --color-snake-glow: oklch(0.65 0.2 145 / 0.6);
-  --color-food-glow: oklch(0.65 0.25 25 / 0.6);
-  --color-neon-pink: oklch(0.7 0.22 330);
-  --color-neon-cyan: oklch(0.75 0.15 200);
+  /* SpaceX theme custom colors */
+  --color-spacex-blue: oklch(0.65 0.15 230);
+  --color-spacex-white: oklch(0.98 0 0);
+  --color-spacex-gray: oklch(0.35 0 0);
 }
 
 @layer base {
@@ -131,26 +130,32 @@
   }
 }
 
-/* Custom game animations */
+/* SpaceX-inspired animations */
 @keyframes pulse-glow {
   0%,
   100% {
-    filter: drop-shadow(0 0 8px var(--color-snake-glow)) drop-shadow(0 0 20px var(--color-snake-glow));
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), 0 0 40px rgba(100, 150, 255, 0.1);
   }
   50% {
-    filter: drop-shadow(0 0 15px var(--color-snake-glow)) drop-shadow(0 0 30px var(--color-snake-glow));
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(100, 150, 255, 0.2);
   }
 }
 
-@keyframes food-pulse {
-  0%,
-  100% {
-    transform: scale(0.9);
-    filter: drop-shadow(0 0 10px var(--color-food-glow)) drop-shadow(0 0 25px var(--color-food-glow));
+@keyframes data-stream {
+  0% {
+    background-position: 0% 0%;
   }
-  50% {
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 20px var(--color-food-glow)) drop-shadow(0 0 40px var(--color-food-glow));
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
   }
 }
 
@@ -160,7 +165,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
@@ -176,42 +181,43 @@
 @keyframes particle-float {
   0% {
     transform: translateY(0) translateX(0) scale(1);
-    opacity: 0.6;
+    opacity: 0.8;
   }
   50% {
-    transform: translateY(-20px) translateX(10px) scale(1.2);
+    transform: translateY(-15px) translateX(5px) scale(1.1);
     opacity: 1;
   }
   100% {
-    transform: translateY(-40px) translateX(-10px) scale(0.8);
+    transform: translateY(-30px) translateX(-5px) scale(0.9);
     opacity: 0;
   }
 }
 
-/* Added food bounce animation for realistic food items */
 @keyframes food-bounce {
   0%,
   100% {
-    transform: scale(1) translateY(0);
-  }
-  25% {
-    transform: scale(1.05) translateY(-2px);
+    transform: scale(1);
   }
   50% {
-    transform: scale(1.1) translateY(-4px);
-  }
-  75% {
-    transform: scale(1.05) translateY(-2px);
+    transform: scale(1.15);
   }
 }
 
-/* Snake tongue flick animation */
-@keyframes tongue-flick {
+@keyframes thruster {
   0%,
   100% {
-    transform: translateX(-50%) scaleY(0.5);
+    opacity: 0.4;
+    transform: scaleY(0.8);
   }
   50% {
-    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+    transform: scaleY(1.2);
   }
+}
+
+/* Grid overlay effect */
+.grid-overlay {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
 }

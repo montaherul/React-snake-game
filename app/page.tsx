@@ -3,22 +3,21 @@ import SnakeGame from "@/components/snake-game"
 export default function Home() {
   return (
     <main className="min-h-screen flex items-center justify-center p-4 overflow-hidden relative">
-      {/* Animated background */}
-      <div className="fixed inset-0 bg-gradient-to-br from-background via-card to-background" />
-      <div className="fixed inset-0 opacity-30">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--primary)_0%,transparent_50%)] opacity-20" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,var(--accent)_0%,transparent_40%)] opacity-15" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,var(--neon-cyan)_0%,transparent_40%)] opacity-15" />
+      <div className="fixed inset-0 bg-[#000000]" />
+
+      {/* Star field effect */}
+      <div className="fixed inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(100,150,255,0.03)_0%,transparent_70%)]" />
       </div>
 
-      {/* Grid overlay */}
-      <div
-        className="fixed inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px)`,
-          backgroundSize: "50px 50px",
-        }}
-      />
+      {/* Subtle grid overlay - technical/engineering feel */}
+      <div className="fixed inset-0 grid-overlay opacity-50" />
+
+      {/* Corner accents */}
+      <div className="fixed top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-white/10" />
+      <div className="fixed top-0 right-0 w-32 h-32 border-r-2 border-t-2 border-white/10" />
+      <div className="fixed bottom-0 left-0 w-32 h-32 border-l-2 border-b-2 border-white/10" />
+      <div className="fixed bottom-0 right-0 w-32 h-32 border-r-2 border-b-2 border-white/10" />
 
       <SnakeGame />
     </main>
